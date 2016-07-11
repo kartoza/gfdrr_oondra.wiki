@@ -31,7 +31,8 @@ Using the geoserver  [REST API](http://docs.geoserver.org/stable/en/user/rest/ap
 The raster layer becomes visible in geonode.
 
 ## Downloading Population data using API
-Following work that was already done by Samweli there exists an API in which you can download population data. The API documentation and source code can be viewed at [World Pop Api](https://github.com/codeforresilience/worldpop-api)
+
+An API was developed by Samweli to download world pop data through inasafe. The API documentation and source code can be viewed at [World Pop Api](https://github.com/codeforresilience/worldpop-api)
 
 The API utilised can also be used to download population data in QGIS under inasafe.
 
