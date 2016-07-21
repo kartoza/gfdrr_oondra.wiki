@@ -30,11 +30,27 @@ Using the geoserver  [REST API](http://docs.geoserver.org/stable/en/user/rest/ap
 
 The raster layer becomes visible in geonode.
 
+## Geonode API
+
+Data layers can also be loaded within django python commands. 
+
+* In order to achieve this we need to access the container first. We assume you can ssh into the server where the geonode instance is being hosted.
+
+* Once logged into the server you need to log into the geonode container: 
+   `docker exec -it gfdrr_oondra-geonode /bin/bash`
+
+* Then execute the command: `python manage.py importlayers data_directory`
+
+* Alternatively if the docker container has been setup with rancher then just log into rancher and execute a shell for that container and execute the command for loading layers.
+
+* Data can also be loaded through geoserver endpoint and they will not reflect in geonode directly. So in order for the data to appear in geonode we need to run `python manage.py updatelayers`
+
+
 ## Downloading Population data using API
 
 An API was developed by Samweli to download world pop data through inasafe. The API documentation and source code can be viewed at [World Pop Api](https://github.com/codeforresilience/worldpop-api)
 
-The API utilised can also be used to download population data in QGIS under inasafe.
+The API utilized can also be used to download population data in QGIS under inasafe.
 
 If you are using a clone of inasafe then you can add a remote of  [Inasafe world pop intergration](https://github.com/Samweli/inasafe/tree/worldpop_integration)  and checkout the worldpop_integration branch .
 
