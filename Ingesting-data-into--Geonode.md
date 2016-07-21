@@ -43,7 +43,9 @@ Data layers can also be loaded within django python commands.
 
 * Alternatively if the docker container has been setup with rancher then just log into rancher and execute a shell for that container and execute the command for loading layers.
 
-* Data can also be loaded through geoserver endpoint and they will not reflect in geonode directly. So in order for the data to appear in geonode we need to run `python manage.py updatelayers`
+* Data can also be loaded through geoserver endpoint and they will not reflect in geonode directly. So in order for the data to appear in geonode we need to run:
+
+    `python manage.py updatelayers`
 
 
 ## Downloading Population data using API
@@ -67,6 +69,14 @@ If you are using a clone of inasafe then you can add a remote of  [Inasafe world
 * The API only downloads vector outputs and these can be utilized within inasafe. There is need to extend the API to download raster population so that all impact functions can be utilized.
 
 * The tool works by choosing a rectangular area and then download population on that area so there is need to extend the tool to work with irregular shapes example political boundaries.
+
+## CSW
+
+The csw endpoints are accessible from [cws endpoint](http://localhost:8111/catalogue/csw)
+
+The get capabilities for csw can be called from [Get capabilites](http://localhost:8111/catalogue/csw?request=GetCapabilities&service=CSW&acceptVersions=2.0.2&acceptFormats=application%2Fxml)
+
+More information about csw can are found at [CSW](http://geonetwork-opensource.org/manuals/2.10.4/eng/developer/xml_services/csw_services.html)
  
 
   
