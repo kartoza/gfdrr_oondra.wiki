@@ -70,13 +70,13 @@ If you are using a clone of inasafe then you can add a remote of  [Inasafe world
 
 * The tool works by choosing a rectangular area and then download population on that area so there is need to extend the tool to work with irregular shapes example political boundaries.
 
-## CSW
+## CSW (OGC Catalog Service for the Web)
 
-The csw endpoints are accessible from [cws endpoint](http://localhost:8111/catalogue/csw)
+The OONDRA Staging CSW endpoint is http://staging.oondra.kartoza.com/catalogue/csw
 
-The get capabilities for csw can be called from [Get capabilites](http://localhost:8111/catalogue/csw?request=GetCapabilities&service=CSW&acceptVersions=2.0.2&acceptFormats=application%2Fxml)
+GetCapabilities: http://staging.oondra.kartoza.com/catalogue/csw?request=GetCapabilities&service=CSW&acceptVersions=2.0.2&acceptFormats=application/xml
 
-More information about csw can are found at [CSW](http://geonetwork-opensource.org/manuals/2.10.4/eng/developer/xml_services/csw_services.html)
+More information about CSW can be found at [OGC](http://www.opengeospatial.org/standards/cat) or [Geonetwork](http://geonetwork-opensource.org/manuals/2.10.4/eng/developer/xml_services/csw_services.html)
  
 
   
