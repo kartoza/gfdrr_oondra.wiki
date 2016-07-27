@@ -77,6 +77,45 @@ The OONDRA Staging CSW endpoint is http://staging.oondra.kartoza.com/catalogue/c
 GetCapabilities: http://staging.oondra.kartoza.com/catalogue/csw?request=GetCapabilities&service=CSW&acceptVersions=2.0.2&acceptFormats=application/xml
 
 More information about CSW can be found at [OGC](http://www.opengeospatial.org/standards/cat) or [Geonetwork](http://geonetwork-opensource.org/manuals/2.10.4/eng/developer/xml_services/csw_services.html)
+
+## Working with Metadata in QGIS
+
+In QGIS there is a core plugin called meta search which allows us to search our csw catalogue to see what layers we have and then be able to use them.
+
+The Meta search allows us to do a get capabilities of our csw instance and see what services are available.
+
+Configuring the meta search entails setting  the csw endpoint in the plugin.
+
+![Configure MetaSearch](https://s32.postimg.org/7oly2g3wl/meta1.png)
+
+After configuring the plugin you can search the catalog as noted below:
+
+![Searching catalog](https://s31.postimg.org/wu6kha0zf/geo_search.png)
+
+Searching the catalog is done by using key words assigned to the layer in geonode.
+
+When the search results return a layer you can use it either as a [wms](http://docs.geoserver.org/latest/en/user/services/wms/reference.html) or [wcs](http://docs.geoserver.org/latest/en/user/services/wcs/reference.html)
+
+![WMS](https://s32.postimg.org/b3nutre85/wms.png)
+
+A layer can then be added as a wcs 
+
+![WCS](https://s32.postimg.org/baiz8qu7p/wcs.png)
+
+## Working with metadata in geonode
+
+A layer can be uploaded in geonode and be associated with it's metadata during upload. If a layer has no metadata it can also be edited and metadata can then be entered for that record.
+
+![Geonode metadata](https://s32.postimg.org/segwpvhc5/meta.png)
+
+Metadata can be downloaded in various formats as seen above.
+
+An example of a request to get iso metadata.
+
+Iso Metadata: http://staging.oondra.kartoza.com/catalogue/csw?outputschema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&service=CSW&request=GetRecordById&version=2.0.2&elementsetname=full&id=None
+
+
+
  
 
   
