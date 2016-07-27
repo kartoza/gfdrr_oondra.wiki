@@ -70,6 +70,20 @@ If you are using a clone of inasafe then you can add a remote of  [Inasafe world
 
 * The tool works by choosing a rectangular area and then download population on that area so there is need to extend the tool to work with irregular shapes example political boundaries.
 
+### World population data naming conventions
+
+Raster data that is downloaded from world pop:http://www.worldpop.org.uk has a naming convention.
+Example of data for Tanzania
+ * TZA_popmap10adj_v2b.tif  
+ * TZA_popmap10_v2b.tif     
+ * TZA_popmap15_v2b.tif
+ * TZA_popmap15adj_v2b.tif
+
+The first three characters in the name are the ISO Code: https://en.wikipedia.org/wiki/ISO_3166-1 . For example Tanzania has an ISO ALPHA-3 Code TZA. The popmap indicates that it is a population map. The number after popmap indicates the year in which the population was undertaken. (Adj) adjusted to match UN national estimates. version 2b (v2b).
+
+The raster represent alpha version 2010 and 2015 estimates of numbers of people per grid square, with national totals adjusted to match UN population division estimates
+
+
 ## CSW (OGC Catalog Service for the Web)
 
 The OONDRA Staging CSW endpoint is http://staging.oondra.kartoza.com/catalogue/csw
