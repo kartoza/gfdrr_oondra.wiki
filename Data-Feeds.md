@@ -20,6 +20,16 @@ is a list of URL that we will search and try to identify which data sources can 
   repository. The site is a hub of information describing floods that occurred in various countries.
 
 * Monsoon flood prone areas (OCHA)
-  
+  It provides details about the state of flooding in Pakistan as well as other information relating to flooding.
+  The main flooding that is mentioned is monsoon floods. 
+  Data: https://www.humanitarianresponse.info/en/operations/pakistan/hdx-datasets#table/1 provides various 
+  datasets but none which relates to flood data as polygons/raster or population
+
+* ITHACA Extreme rainfall detection system
+  Provides real time monitoring system for various weather phenomenon. The monitoring is specific to certain
+  countries and data is also limited to raster downloads for various data sets like Cumulated Forecast,
+  Cumulated Near-Real-Time. There are no flood layers or any significant hazard/exposure layers that can be utilised.
+
+
 
 
