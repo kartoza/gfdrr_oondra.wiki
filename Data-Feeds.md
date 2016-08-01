@@ -30,6 +30,9 @@ is a list of URL that we will search and try to identify which data sources can 
   countries and data is also limited to raster downloads for various data sets like Cumulated Forecast,
   Cumulated Near-Real-Time. There are no flood layers or any significant hazard/exposure layers that can be utilised.
 
-
+* [Global Flood Awareness System ](http://www.globalfloods.eu/)
+  Provides live monitoring feeds for meteorological system. Various wms are available and data can be downloaded
+  by accesssing the metadata.
+  
 
 
