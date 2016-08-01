@@ -1,0 +1,25 @@
+# Introduction
+
+The onus is for the project to identify feeds in which data sources can be used live and hence no maintenance overload and also for some datasets which are not available as live feeds to be available in our catalogue so that users can search and download the data and metadata so that impact functions can be used on the datasets. For datasets which are live feeds users will need to generate the keywords for their layers (or we automate it) so that they can be used as exposure/hazard layers in inasafe. For data that is not stored as live feeds it will be downloaded from our geonode instance bundled with generated metadata document for them.
+
+## Live Feeds
+
+Live feeds are datasets that do not need to be downloaded in our geonode instance. These datasets are usually remote and can be accessed by direct interaction of the API.
+
+## Non Live Feeds
+
+Data sets are downloaded and keywords are generated and then ingested into geonode so that users can search the catalogue instance of our geonode and utilise the datasets in geonode.
+
+## Data sources Available
+
+The [data sources](https://docs.google.com/spreadsheets/d/1ZkL4QzzbUSb7AD5ElLwVfVXtra3XHvzJqeRpO4v_ZUw/edit#gid=0)
+is a list of URL that we will search and try to identify which data sources can be used as live feeds and which ones need to be processed. Although the list is quite comprehensive, any other source of data that we find should also be appended to this.
+
+* Flood affected areas (UNOSAT, FAO)
+
+  Although the site deals and explains flooding that occurs across the globe, it is not a portal or data 
+  repository. The site is a hub of information describing floods that occurred in various countries.
+
+* 
+
+
