@@ -28,11 +28,15 @@ is a list of URL that we will search and try to identify which data sources can 
 * ITHACA Extreme rainfall detection system
   Provides real time monitoring system for various weather phenomenon. The monitoring is specific to certain
   countries and data is also limited to raster downloads for various data sets like Cumulated Forecast,
-  Cumulated Near-Real-Time. There are no flood layers or any significant hazard/exposure layers that can be utilised.
+  Cumulated Near-Real-Time. There are no flood layers or any significant hazard/exposure layers that can be utilized.
 
 * [Global Flood Awareness System ](http://www.globalfloods.eu/)
   Provides live monitoring feeds for meteorological system. Various wms are available and data can be downloaded
-  by accesssing the metadata.
+  by accessing the metadata.
+
+
+
+
   
 
 
