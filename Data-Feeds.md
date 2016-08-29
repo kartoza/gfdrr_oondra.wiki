@@ -39,6 +39,15 @@ is a list of URL that we will search and try to identify which data sources can 
  Data is available in csv format for the population of the country per district. Download of the corresponding
  administrative boundary and join the layer. The data is based on the census of 2012
 
+* Facebook better maps ()
+  The site describes the collaboration by Facebook, digital globe and NASA in it's effort to produce better 
+  population maps. There is mention of the data being available in summer of 2016 but no links have been provided
+  yet.
+
+* Land use data for Tanzania (http://192.156.137.110/gis/postdownload.asp?dfile=zipfiles/Tanzania/Landuse.zip)
+  Land use data available
+  
+  
 
 
 
