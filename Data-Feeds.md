@@ -34,6 +34,11 @@ is a list of URL that we will search and try to identify which data sources can 
   Provides live monitoring feeds for meteorological system. Various wms are available and data can be downloaded
   by accessing the metadata.
 
+* Official country statistics
+
+ Data is available in csv format for the population of the country per district. Download of the corresponding
+ administrative boundary and join the layer. The data is based on the census of 2012
+
 
 
 
