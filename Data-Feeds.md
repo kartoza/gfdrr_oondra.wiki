@@ -51,7 +51,9 @@ is a list of URL that we will search and try to identify which data sources can 
   Shake maps data can be downloaded from (http://earthquake.usgs.gov). Once they are downloaded we will need 
   to be processed in inasafe by converting the grid to an shake-map.
 
-* 
+* Flood Tags
+  Provides an api in which data can be queried so that flood layers can be accessed based on the tweets
+  that has been sent by people. The api can be accessed at https://api.floodtags.com/v1/tags
   
   
 
