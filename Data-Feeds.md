@@ -44,8 +44,14 @@ is a list of URL that we will search and try to identify which data sources can 
   population maps. There is mention of the data being available in summer of 2016 but no links have been provided
   yet.
 
-* Land use data for Tanzania (http://192.156.137.110/gis/postdownload.asp?dfile=zipfiles/Tanzania/Landuse.zip)
-  Land use data available
+* Land use data for Tanzania (International Livestock research Institute)
+  Land use data available listing the various classes. The url for the data is (http://192.156.137.110/gis/postdownload.asp?dfile=zipfiles/Tanzania/Landuse.zip)
+
+* Earthquake data
+  Shake maps data can be downloaded from (http://earthquake.usgs.gov). Once they are downloaded we will need 
+  to be processed in inasafe by converting the grid to an shake-map.
+
+* 
   
   
 
