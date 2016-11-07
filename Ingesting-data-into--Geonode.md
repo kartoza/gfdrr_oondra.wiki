@@ -128,6 +128,21 @@ An example of a request to get iso metadata.
 
 Iso Metadata: http://staging.oondra.kartoza.com/catalogue/csw?outputschema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&service=CSW&request=GetRecordById&version=2.0.2&elementsetname=full&id=None
 
+## Deploying gfdrr_oondra
+
+Navigate to `/home/web/gfdrr_oondra/deployment` and use the makefile for starting the docker container. 
+The folder `/home/web/gfdrr_oondra/deployment/geoserver_data` is the data store for geoserver which is mounted in the container on runtime.
+
+The `/home/web/gfdrr_oondra/deployment/pg` is an external data store for postgres.
+
+
+* make build to recreate all the containers.
+
+* make run to run all the containers.
+
+Alternatively the containers can be started by using docker-compose.
+* docker-compose up -d
+
 
 
  
