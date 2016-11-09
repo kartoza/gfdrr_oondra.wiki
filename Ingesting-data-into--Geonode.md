@@ -70,6 +70,26 @@ If you are using a clone of inasafe then you can add a remote of  [Inasafe world
 
 * The tool works by choosing a rectangular area and then download population on that area so there is need to extend the tool to work with irregular shapes example political boundaries.
 
+## Image thumbnails
+Once images have been uploaded they have a problem with generating thumbnails url correctly. A trigger has been added to the database to cater for this.    
+
+     CREATE OR REPLACE FUNCTION host_ip() RETURNS trigger AS $host_ip$
+     BEGIN
+     IF NEW."thumbnail_url" ilike '%localhost:8000%' THEN
+         update  base_resourcebase set thumbnail_url =
+         replace ("thumbnail_url",'localhost:8000','staging.oondra.kartoza.com') ;
+         RETURN NULL;
+    ELSE
+        RETURN NULL;
+    END IF;
+    RETURN NEW;
+    END;
+    $host_ip$ LANGUAGE plpgsql;
+
+
+`CREATE TRIGGER host_ip AFTER INSERT OR UPDATE OR DELETE  ON base_resourcebase
+    FOR EACH ROW EXECUTE PROCEDURE host_ip();`
+
 ### World population data naming conventions
 
 Raster data that is downloaded from world pop:http://www.worldpop.org.uk has a naming convention.
