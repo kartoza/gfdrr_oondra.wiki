@@ -6,12 +6,40 @@ Data that is to be ingested into geonode can be downloaded from  [World Pop](htt
 
 The data from the world pop site can be downloaded using a script/manually and the data comes in raster format. Once the data has been downloaded it needs to be ingested in geonode. The geonode uses geoserver and postgres as backend and the data can be ingested using geoserver rest api.
 
-## Geoserver
-Download the data into a preferred folder and rename the raster layers to be have names which are consistent (we need a naming convention for the raster layers generated).
+## Geonode docker container
 
-Using the geoserver  [REST API](http://docs.geoserver.org/stable/en/user/rest/api/) we can then ingest the layers into geoserver. 
+Run `docker exec -it gfdrr-oondra-geonode bash` to log into the docker container. Once inside the docker container you can load data using the geoserver rest API or geonode management commands. All layers that have been loaded into geonode need to be registered in geonode using the geonode commands.
 
-* Create a geoserver workspace which can be used to store all the world population data.
+
+## Geoserver API
+Reference material on how to use geoserver Rest API can be accessed at [REST API](http://docs.geoserver.org/stable/en/user/rest/api/)
+
+# Vector Layers
+
+* Publishing a layer
+
+  `curl -v -u username:password -X POST -H "Content-type: text/xml" -d "<featureType><name>airtransportarea</name> 
+  </featureType>" http://localhost:8080/geoserver/rest/workspaces/geonode/datastores/geo/featuretypes`
+
+* Creating a style using rest API
+
+  `curl -v -u username:password -X POST -H "Content-type: text/xml"  -d "<style><name>islandarea</name>
+  <filename>area.sld</filename></style>"  http://localhost:8080/geoserver/rest/styles`
+
+* Populate an empty style
+
+  `curl -v -u username:password -X PUT -H "Content-type: application/vnd.ogc.sld+xml" -d @/tmp/area.sld 
+  http://localhost:8080/geoserver/rest/styles/islandarea`
+
+* Associate a style with a layer, remove the enabled and associate the layer with a style so that it goes to default
+  enabled and advertised.
+
+  `curl -v -u username:password -X PUT -H "Content-type: text/xml"  -d "<layer><defaultStyle><name>islandarea</name>
+  </defaultStyle><enabled>true</enabled></layer>" http://localhost:8080/geoserver/rest/layers/geonode:islandarea`
+
+# Raster Layers
+
+* Create a geoserver workspace which can be used to store all the world population data. Geoserver starts with a default workspace called geonode.
 
   `curl -v -u username:password  -XPOST -H "Content-type: text/xml" -d "<workspace><name>geonode</name></workspace>"
   http://localhost:8080/geoserver/rest/workspaces`
@@ -28,22 +56,20 @@ Using the geoserver  [REST API](http://docs.geoserver.org/stable/en/user/rest/ap
 
     `curl -u username:password -v -XPUT -H 'Content-type: text/plain' -d 'file:/geonode/geoserver/data/data/geonode/eritrea/ERI10v3.tif' http://127.0.0.1:8080/geoserver/rest/workspaces/geonode/coveragestores/name_of_coverage/external.geotiff?configure=first\&coverageName=name_of_layer_to_be_shown`
 
-The raster layer becomes visible in geonode.
+## Geoserver UI
+[Loading layers](http://docs.geoserver.org/stable/en/user/gettingstarted/shapefile-quickstart/) provides a explanation on how layers can be published in geoserver.
 
-## Geonode API
+Using these methods automatically registers the  layers into a geoserver. In order to register the layer with geonode you need to use the geonode management commands.
 
-Data layers can also be loaded within django python commands. 
+## Geonode API/Management commands
 
-* In order to achieve this we need to access the container first. We assume you can ssh into the server where the geonode instance is being hosted.
-
-* Once logged into the server you need to log into the geonode container: 
-   `docker exec -it gfdrr_oondra-geonode /bin/bash`
+Data layers can also be loaded within django management  commands.   
 
 * Then execute the command: `python manage.py importlayers data_directory`
 
 * Alternatively if the docker container has been setup with rancher then just log into rancher and execute a shell for that container and execute the command for loading layers.
 
-* Data can also be loaded through geoserver endpoint and they will not reflect in geonode directly. So in order for the data to appear in geonode we need to run:
+* Data that has been loaded in geoserver directly needs to be updated in geonode using:
 
     `python manage.py updatelayers`
 
